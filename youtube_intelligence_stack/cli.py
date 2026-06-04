@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> None:
         search_args = strip_wrapper_flags([item for item in args.args if item != "--safe"])
         if safe_mode:
             if "--command-timeout-sec" not in search_args:
-                search_args.extend(["--command-timeout-sec", "30"])
+                search_args.extend(["--command-timeout-sec", "180"])
             if "--continue-on-search-error" not in search_args:
                 search_args.append("--continue-on-search-error")
         run_layer_clean("search", args.project_root, search_args)

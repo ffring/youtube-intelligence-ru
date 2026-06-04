@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — safe-mode search timeout
+
+- Raised the `youtube-intel full --safe` search command timeout from 30s to 180s. Full metadata extraction runs ~2.3s per video, so the README-recommended `--limit-per-query 30` (~67s) exceeded the old 30s ceiling, timed out (`timeout>30.0s`), and produced an empty report (`kept: 0`). The larger ceiling lets the recommended limit finish without a manual `--command-timeout-sec` override.
+
 ## v0.4.3 — full help safety
 
 - Made `youtube-intel full <project> --help` and legacy `run.py full --project-root <project> --help` side-effect free.
